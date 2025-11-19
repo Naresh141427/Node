@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Node.Js</title>
+    <style>
+      body {
+        text-align: center;
+        background-color: rgb(49, 48, 48) k;
+      }
+    </style>
+  </head>
+  <body>
+    <p id="user-name"></p>
+    <p id="user-age"></p>
+    <p id="user-language"></p>
+    <script>
+      fetch("/user/naresh")
+        .then((res) => res.json())
+        .then((data) => {
+          const { name, age, language } = data;
+          document.querySelector("#user-name").textContent = name;
+          document.querySelector("#user-age").textContent = age;
+          document.querySelector("#user-language").textContent = language;
+        });
+    </script>
+  </body>
+</html>
