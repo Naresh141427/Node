@@ -1,3 +1,5 @@
+require("dotenv").config()
+
 const express = require("express")
 const { open } = require("sqlite")
 const sqlite3 = require("sqlite3")
@@ -9,10 +11,12 @@ const jwt = require("jsonwebtoken")
 const app = express()
 app.use(express.json())
 
-const userDbPath = path.join(__dirname, "users_database.db")
-const productsDbPath = path.join(__dirname, "products_database.db")
 
-const SECRETE_KEY = "MY_SECRETE_KEY_123"
+const userDbPath = path.join(__dirname, process.env.USER_DB_PATH || "users_database.db")
+const productsDbPath = path.join(__dirname, process.env.PRODUCT_DB_PATH || "products_database.db")
+const PORT = process.env.PORT || 3001
+const SECRETE_KEY = process.env.JWT_SECRET
+
 
 let userDb = null;
 let productsDb = null
@@ -170,7 +174,7 @@ const initializeDbAndServer = async () => {
             console.log("100 products added to the products database")
         }
         console.log("Database's connection established")
-        app.listen(3001, () => console.log("server started runnig at http://localhost:3001"))
+        app.listen(3001, () => console.log(`server started runnig at http://localhost:${PORT}`))
     } catch (e) {
         console.error(`DB Initilaization Error: ${e.message}`)
         process.exit(1)
